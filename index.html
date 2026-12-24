@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University of Oxford — Academic Portal (Proyek Tugas Mahasiswa)</title>
+
+  <!-- Bootstrap 5.3.3 CSS (CDN sesuai tutorial dosen) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts: Playfair Display (klasik akademik) & Plus Jakarta Sans (modern mudah dibaca) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS Eksternal Utama -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       HALAMAN LOGIN (SIMULASI AUTENTIKASI FRONT-END JAVASCRIPT)
+       ========================================================= -->
+  <section id="loginPage" class="login-wrapper" aria-label="Halaman Login Portal">
+    <div class="container py-4">
+      <div class="card login-card border-0 shadow-lg overflow-hidden mx-auto">
+        <div class="row g-0">
+
+          <!-- Panel Kiri: Identitas Visual Oxford -->
+          <div class="col-lg-6 login-brand-panel d-flex flex-column justify-content-between p-4 p-md-5 text-white">
+            <div>
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <svg class="crest-svg" viewBox="0 0 64 72" width="46" height="52" aria-hidden="true">
+                  <path d="M4 4h56v34c0 16-12 27-28 31C16 65 4 54 4 38Z" fill="#002147" stroke="#C5A059" stroke-width="4"/>
+                  <path d="M16 24h32v22c-6 0-12 2-16 6-4-4-10-6-16-6Z" fill="#faf8f3" stroke="#C5A059" stroke-width="2"/>
+                  <line x1="32" y1="24" x2="32" y2="52" stroke="#002147" stroke-width="2"/>
+                  <circle cx="22" cy="14" r="3" fill="#C5A059"/>
+                  <circle cx="32" cy="12" r="3.5" fill="#C5A059"/>
+                  <circle cx="42" cy="14" r="3" fill="#C5A059"/>
+                </svg>
+                <div>
+                  <span class="font-serif fs-4 fw-bold d-block lh-1">University of Oxford</span>
+                  <small class="text-gold text-uppercase ls-wide">Academic Portal Concept</small>
+                </div>
+              </div>
+
+              <h1 class="font-serif display-6 fw-bold mb-3">Tradition of Excellence, Vision for the Future</h1>
+              <p class="text-white-75 mb-4">
+                Selamat datang di portal simulasi akademik terinspirasi University of Oxford. Masuk untuk menjelajahi informasi program studi, berita kampus, agenda, dan formulir pendaftaran simulasi.
+              </p>
+            </div>
+
+            <!-- Ilustrasi Siluet Kubah Akademik -->
+            <div class="mt-3">
+              <svg viewBox="0 0 420 110" class="w-100 opacity-75" aria-hidden="true">
+                <g fill="#C5A059" fill-opacity="0.28">
+                  <rect x="20" y="68" width="95" height="42"/>
+                  <rect x="305" y="68" width="95" height="42"/>
+                  <rect x="135" y="50" width="150" height="60"/>
+                  <path d="M142 50 Q142 12 210 10 Q278 12 278 50 Z"/>
+                  <rect x="202" y="2" width="16" height="12"/>
+                  <polygon points="45,68 55,40 65,68"/>
+                  <polygon points="355,68 365,40 375,68"/>
+                </g>
+                <g fill="#e6cb8a" fill-opacity="0.65">
+                  <rect x="158" y="62" width="8" height="14" rx="4"/>
+                  <rect x="180" y="62" width="8" height="14" rx="4"/>
+                  <rect x="202" y="62" width="8" height="14" rx="4"/>
+                  <rect x="224" y="62" width="8" height="14" rx="4"/>
+                  <rect x="246" y="62" width="8" height="14" rx="4"/>
+                </g>
+              </svg>
+              <div class="small text-white-50 border-top border-light border-opacity-25 pt-3 mt-2">
+                Catatan: Halaman ini adalah proyek tugas kuliah Desain Web Lanjutan (simulasi JavaScript tanpa database/backend), bukan website resmi University of Oxford.
+              </div>
+            </div>
+          </div>
+
+          <!-- Panel Kanan: Formulir Login -->
+          <div class="col-lg-6 bg-surface p-4 p-md-5 d-flex flex-column justify-content-center">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <h2 class="font-serif h3 fw-bold mb-1">Masuk ke Portal</h2>
+                <p class="text-muted small mb-0">Gunakan email atau username Anda (simulasi)</p>
+              </div>
+              <button type="button" id="loginThemeBtn" class="btn btn-outline-secondary btn-sm rounded-pill px-3" aria-label="Ganti mode terang atau gelap">
+                🌙 Malam
+              </button>
+            </div>
+
+            <!-- Pesan Error Validasi Login -->
+            <div id="loginError" class="alert alert-danger py-2 px-3 small d-none" role="alert"></div>
+
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="loginEmail" class="form-label fw-semibold small">Email atau Username</label>
+                <input
+                  type="text"
+                  class="form-control form-control-lg"
+                  id="loginEmail"
+                  placeholder="contoh: ibnaty@oxford-concept.ac.uk"
+                  autocomplete="username"
+                >
+              </div>
+
+              <div class="mb-3">
+                <label for="loginPassword" class="form-label fw-semibold small">Password</label>
+                <div class="input-group input-group-lg">
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="loginPassword"
+                    placeholder="Minimal 4 karakter"
+                    autocomplete="current-password"
+                  >
+                  <button
+                    type="button"
+                    class="btn btn-outline-secondary"
+                    id="togglePassword"
+                    aria-label="Tampilkan atau sembunyikan password"
+                    title="Show / Hide Password"
+                  >
+                    <svg id="eyeIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                    <svg id="eyeIconClosed" class="d-none" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                      <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                      <line x1="1" y1="1" x2="23" y2="23"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="rememberMe">
+                  <label class="form-check-label small" for="rememberMe">Remember me</label>
+                </div>
+                <button type="button" id="fillDemoBtn" class="btn btn-link btn-sm p-0 text-decoration-none fw-semibold text-oxford-accent">
+                  Isi Akun Demo
+                </button>
+              </div>
+
+              <button type="submit" class="btn btn-oxford w-100 btn-lg mb-3 fw-bold">
+                Login
+              </button>
+
+              <button type="button" id="guestBtn" class="btn btn-outline-oxford w-100">
+                Jelajahi Website sebagai Tamu
+              </button>
+            </form>
+
+            <div class="demo-hint-box mt-4 p-3 rounded-3 small">
+              <strong>Info Uji Coba Login:</strong> Masukkan email/username apa saja dan password minimal 4 karakter, atau klik <em>Isi Akun Demo</em>. Tidak ada data yang dikirim ke server.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN UTAMA WEBSITE (MAIN SITE)
+       ========================================================= -->
+  <div id="mainSite" class="d-none">
+
+    <!-- NAVBAR RESPONSIVE -->
+    <nav id="mainNavbar" class="navbar navbar-expand-lg sticky-top navbar-oxford" data-bs-theme="dark">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+          <svg viewBox="0 0 64 72" width="32" height="36" aria-hidden="true">
+            <path d="M4 4h56v34c0 16-12 27-28 31C16 65 4 54 4 38Z" fill="#002147" stroke="#C5A059" stroke-width="4.5"/>
+            <path d="M16 24h32v22c-6 0-12 2-16 6-4-4-10-6-16-6Z" fill="#faf8f3" stroke="#C5A059" stroke-width="2"/>
+            <line x1="32" y1="24" x2="32" y2="52" stroke="#002147" stroke-width="2"/>
+            <circle cx="32" cy="12" r="4" fill="#C5A059"/>
+          </svg>
+          <span class="lh-1">
+            <span class="font-serif fw-bold fs-5 d-block">Oxford</span>
+            <small class="nav-subtext d-block">Student Concept</small>
+          </span>
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Buka menu navigasi">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#academics" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Academics
+              </a>
+              <ul class="dropdown-menu dropdown-menu-oxford shadow">
+                <li><a class="dropdown-item" href="#academics">Academic Divisions</a></li>
+                <li><a class="dropdown-item" href="#stats">University Statistics</a></li>
+                <li><a class="dropdown-item" href="#admission">Admission Process</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#agendaSection">Academic Calendar</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#programs">Programs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#news">News</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+          </ul>
+
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- Toggle Dark / Light Mode -->
+            <button type="button" id="tombolTema" class="btn btn-outline-light btn-sm rounded-pill px-3" aria-label="Ganti tema">
+              🌙 Malam
+            </button>
+
+            <!-- Tombol Login (tampil saat mode tamu) -->
+            <button type="button" id="navLoginBtn" class="btn btn-outline-gold btn-sm px-3">
+              Login
+            </button>
+
+            <!-- Menu User & Logout (tampil saat sudah login) -->
+            <div class="dropdown d-none" id="navUserMenu">
+              <button class="btn btn-outline-gold btn-sm dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <span class="user-dot"></span>
+                <span id="navUserName">Mahasiswa</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end dropdown-menu-oxford shadow">
+                <li><span class="dropdown-item-text small text-muted">Status: Logged In (Simulasi)</span></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                  <button type="button" id="logoutBtn" class="dropdown-item text-danger fw-semibold">
+                    Logout
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Tombol Apply Now -->
+            <button type="button" class="btn btn-gold btn-sm px-3 fw-bold" data-bs-toggle="modal" data-bs-target="#daftar">
+              Apply Now
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="hero-oxford">
+      <!-- Bintang malam & bola surya/bulan -->
+      <div id="starsLayer" class="stars-layer" aria-hidden="true"></div>
+      <div class="celestial-orb" aria-hidden="true"></div>
+
+      <div class="container hero-content pt-5 pb-3">
+        <div class="row align-items-center">
+          <div class="col-lg-9">
+            <span class="hero-badge d-inline-flex align-items-center gap-2 mb-3">
+              <span class="badge-dot"></span>
+              Referensi Desain Akademik &bull; Proyek Tugas Mahasiswa
+            </span>
+            <h1 class="font-serif hero-title mb-3">University of Oxford</h1>
+            <p class="hero-motto fst-italic mb-2">&ldquo;Dominus Illuminatio Mea&rdquo; &mdash; Cahaya Ilmu untuk Dunia</p>
+            <p class="hero-subtitle col-lg-8 mb-4">
+              Menginspirasi pemikiran kritis, riset lintas disiplin, dan keunggulan akademik berstandar internasional.
+              Simulasi pendaftaran Gelombang 1 ditutup dalam <strong id="sisa" class="text-gold">0</strong> hari.
+            </p>
+            <div class="d-flex flex-wrap gap-3">
+              <a href="#programs" class="btn btn-gold btn-lg px-4 fw-bold">Explore Programs</a>
+              <button type="button" class="btn btn-outline-light btn-lg px-4" data-bs-toggle="modal" data-bs-target="#daftar">Apply Now</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ilustrasi SVG Bangunan Kampus (Radcliffe Camera & Spires) + Jendela Dinamis JS -->
+      <svg class="hero-skyline" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <!-- Layer bayangan atap jauh -->
+        <path d="M0 245 Q180 205 360 238 T720 228 T1020 236 L1200 220 V320 H0 Z" fill="#06162d" fill-opacity="0.45"/>
+
+        <!-- Bangunan utama warna navy gelap -->
+        <g class="skyline-fill">
+          <!-- Paviliun Kiri & Kanan -->
+          <rect x="20" y="225" width="110" height="65"/>
+          <rect x="1070" y="225" width="110" height="65"/>
+          <!-- Sayap Kiri -->
+          <rect x="130" y="185" width="330" height="105"/>
+          <!-- Menara Gothic Kiri -->
+          <polygon points="200,185 215,108 230,185"/>
+          <polygon points="392,185 405,120 418,185"/>
+          <!-- Dekorasi battlement sayap kiri -->
+          <path d="M130 185v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8"/>
+          <!-- Sayap Kanan -->
+          <rect x="740" y="185" width="330" height="105"/>
+          <!-- Menara Gothic Kanan -->
+          <polygon points="782,185 795,120 808,185"/>
+          <polygon points="970,185 985,108 1000,185"/>
+          <!-- Dekorasi battlement sayap kanan -->
+          <path d="M740 185v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8h18v-8h18v8"/>
+          <!-- Silinder Drum Kubah Tengah -->
+          <rect x="480" y="135" width="240" height="155"/>
+          <!-- Atap & Kubah Utama (Radcliffe-inspired) -->
+          <path d="M488 138 Q488 52 600 46 Q712 52 712 138 Z"/>
+          <!-- Lentera Atas Kubah -->
+          <rect x="582" y="24" width="36" height="28"/>
+          <path d="M582 24 Q600 6 618 24 Z"/>
+          <rect x="598" y="2" width="4" height="14"/>
+          <!-- Pelataran dasar -->
+          <rect x="0" y="285" width="1200" height="35"/>
+        </g>
+
+        <!-- Aksen Garis Emas Arsitektural -->
+        <g stroke="#C5A059" stroke-opacity="0.55" stroke-width="2" fill="none">
+          <line x1="478" y1="138" x2="722" y2="138"/>
+          <line x1="130" y1="186" x2="460" y2="186"/>
+          <line x1="740" y1="186" x2="1070" y2="186"/>
+          <path d="M582 24 H618"/>
+        </g>
+        <!-- Bendera kecil emas di puncak -->
+        <path d="M602 3h26l-7 7 7 7h-26Z" fill="#C5A059"/>
+
+        <!-- Jendela Gedung (di-render otomatis lewat script.js!) -->
+        <g id="jendela" class="skyline-windows"></g>
+      </svg>
+    </header>
+
+    <main>
+
+      <!-- STATISTIK UNIVERSITAS (ANIMASI ANGKA BERJALAN) -->
+      <section id="stats" class="stats-banner py-5">
+        <div class="container">
+          <div class="row text-center g-4">
+            <div class="col-6 col-md-3 reveal">
+              <div class="stat-item p-3 rounded-4 h-100">
+                <div class="angka font-serif" data-n="26000" data-s="+">0</div>
+                <div class="fw-semibold mt-1">Mahasiswa</div>
+                <small class="text-white-50">Perkiraan lintas jenjang</small>
+              </div>
+            </div>
+            <div class="col-6 col-md-3 reveal">
+              <div class="stat-item p-3 rounded-4 h-100">
+                <div class="angka font-serif" data-n="350" data-s="+">0</div>
+                <div class="fw-semibold mt-1">Program Studi</div>
+                <small class="text-white-50">Sarjana &amp; pascasarjana</small>
+              </div>
+            </div>
+            <div class="col-6 col-md-3 reveal">
+              <div class="stat-item p-3 rounded-4 h-100">
+                <div class="angka font-serif" data-n="43" data-s="">0</div>
+                <div class="fw-semibold mt-1">Kolese &amp; Hall</div>
+                <small class="text-white-50">Referensi sistem kolese</small>
+              </div>
+            </div>
+            <div class="col-6 col-md-3 reveal">
+              <div class="stat-item p-3 rounded-4 h-100">
+                <div class="angka font-serif" data-n="350000" data-s="+">0</div>
+                <div class="fw-semibold mt-1">Alumni Global</div>
+                <small class="text-white-50">Tersebar di seluruh dunia</small>
+              </div>
+            </div>
+          </div>
+          <p class="text-center small text-white-50 mt-4 mb-0">
+            *Angka di atas merupakan perkiraan/ilustrasi akademik untuk keperluan proyek tugas kuliah dan bukan laporan statistik resmi terbaru University of Oxford.
+          </p>
+        </div>
+      </section>
+
+      <!-- ABOUT UNIVERSITY -->
+      <section id="about" class="py-5 section-alt">
+        <div class="container py-lg-4">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-6 reveal">
+              <span class="section-eyebrow">About the University</span>
+              <h2 class="font-serif display-6 fw-bold mb-3">Warisan Akademik &amp; Semangat Penemuan</h2>
+              <p class="text-muted mb-3">
+                Sebagai referensi desain universitas internasional, <strong>University of Oxford</strong> dikenal sebagai salah satu universitas berbahasa Inggris tertua di dunia dengan bukti aktivitas pengajaran yang telah tercatat sejak tahun <strong>1096</strong> dan berkembang pesat pada abad ke-12.
+              </p>
+              <p class="text-muted mb-4">
+                Ciri khas utamanya adalah sistem kolese (<em>collegiate system</em>) yang memadukan fakultas pusat dengan komunitas belajar kecil serta sesi tutorial intensif untuk mengasah daya analisis mahasiswa.
+              </p>
+
+              <!-- Garis Waktu Ringkas -->
+              <div class="row g-3">
+                <div class="col-sm-4">
+                  <div class="history-chip p-3 rounded-3 h-100">
+                    <div class="font-serif fw-bold fs-4 text-oxford-accent">1096</div>
+                    <small class="text-muted">Bukti awal kegiatan pengajaran di Oxford</small>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="history-chip p-3 rounded-3 h-100">
+                    <div class="font-serif fw-bold fs-4 text-oxford-accent">1167</div>
+                    <small class="text-muted">Pertumbuhan pesat komunitas akademik</small>
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="history-chip p-3 rounded-3 h-100">
+                    <div class="font-serif fw-bold fs-4 text-oxford-accent">4 Divisi</div>
+                    <small class="text-muted">Struktur rumpun akademik modern</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6 reveal">
+              <div class="row g-4">
+                <div class="col-12">
+                  <div class="info-card p-4 rounded-4 shadow-sm">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <span class="icon-badge">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9"/>
+                          <path d="M12 3v18M3 12h18"/>
+                        </svg>
+                      </span>
+                      <h3 class="font-serif h4 fw-bold mb-0">Visi</h3>
+                    </div>
+                    <p class="text-muted mb-0">
+                      Menjadi pusat keilmuan dan penelitian global yang memberi dampak nyata bagi kemanusiaan, peradaban, serta keberlanjutan masa depan dunia.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-12">
+                  <div class="info-card p-4 rounded-4 shadow-sm">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                      <span class="icon-badge">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                      </span>
+                      <h3 class="font-serif h4 fw-bold mb-0">Misi</h3>
+                    </div>
+                    <ul class="text-muted mb-0 ps-3">
+                      <li class="mb-1">Menyelenggarakan pendidikan berbasis riset dan diskusi kritis.</li>
+                      <li class="mb-1">Mendorong inovasi lintas disiplin ilmu dan kolaborasi internasional.</li>
+                      <li>Memperluas akses belajar yang inklusif bagi talenta unggul dari berbagai latar belakang.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACADEMICS SECTION -->
+      <section id="academics" class="py-5">
+        <div class="container py-lg-3">
+          <div class="text-center max-w-700 mx-auto mb-5 reveal">
+            <span class="section-eyebrow">Academic Structure</span>
+            <h2 class="font-serif display-6 fw-bold">Divisi Akademik &amp; Pilar Pembelajaran</h2>
+            <p class="text-muted mb-0">
+              Gambaran empat divisi akademik utama yang menaungi kolese, laboratorium, serta pusat penelitian interdisipliner.
+            </p>
+          </div>
+
+          <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-3 reveal">
+              <div class="academic-card p-4 rounded-4 h-100">
+                <div class="academic-num mb-3">01</div>
+                <h3 class="font-serif h5 fw-bold">Humanities</h3>
+                <p class="small text-muted mb-0">Hukum, sastra, sejarah, filsafat, bahasa klasik &amp; modern, serta seni budaya.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal">
+              <div class="academic-card p-4 rounded-4 h-100">
+                <div class="academic-num mb-3">02</div>
+                <h3 class="font-serif h5 fw-bold">Mathematical &amp; Physical Sciences</h3>
+                <p class="small text-muted mb-0">Ilmu komputer, matematika, fisika, kimia, dan ilmu teknik modern.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal">
+              <div class="academic-card p-4 rounded-4 h-100">
+                <div class="academic-num mb-3">03</div>
+                <h3 class="font-serif h5 fw-bold">Medical Sciences</h3>
+                <p class="small text-muted mb-0">Kedokteran klinis, biomedis, kesehatan masyarakat, dan riset vaksinasi.</p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3 reveal">
+              <div class="academic-card p-4 rounded-4 h-100">
+                <div class="academic-num mb-3">04</div>
+                <h3 class="font-serif h5 fw-bold">Social Sciences</h3>
+                <p class="small text-muted mb-0">Ekonomi, manajemen bisnis, politik internasional, sosiologi, dan kebijakan publik.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROGRAM STUDI (FILTER & DETAIL MODAL) -->
+      <section id="programs" class="py-5 section-alt">
+        <div class="container py-lg-3">
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4 reveal">
+            <div>
+              <span class="section-eyebrow">Study Programs</span>
+              <h2 class="font-serif display-6 fw-bold mb-1">Explore Our Programs</h2>
+              <p class="text-muted mb-0">Pilih kategori atau klik kartu program studi untuk melihat detail kurikulum dan prospek karier.</p>
+            </div>
+          </div>
+
+          <!-- Tombol Filter Kategori (sesuai tutorial dengan pengembangan Bootstrap Pills) -->
+          <div class="nav nav-pills flex-wrap gap-2 mb-4 reveal" id="filter" role="tablist" aria-label="Filter kategori program studi">
+            <button type="button" class="nav-link active" data-f="semua">Semua Program</button>
+            <button type="button" class="nav-link" data-f="tek">Technology &amp; Engineering</button>
+            <button type="button" class="nav-link" data-f="bis">Business &amp; Economics</button>
+            <button type="button" class="nav-link" data-f="hum">Law &amp; Humanities</button>
+            <button type="button" class="nav-link" data-f="med">Medical Sciences</button>
+          </div>
+
+          <!-- Grid Kartu Program Studi (diisi dinamis oleh script.js) -->
+          <div class="row g-4" id="kartu"></div>
+        </div>
+      </section>
+
+      <!-- NEWS AND EVENTS -->
+      <section id="news" class="py-5">
+        <div class="container py-lg-3">
+          <div class="text-center max-w-700 mx-auto mb-5 reveal">
+            <span class="section-eyebrow">Campus Life</span>
+            <h2 class="font-serif display-6 fw-bold">News &amp; Upcoming Events</h2>
+            <p class="text-muted mb-0">Berita pilihan dan agenda akademik (ilustrasi konten simulasi portal).</p>
+          </div>
+
+          <div class="row g-4 mb-5">
+            <!-- Carousel Berita Utama (sesuai tutorial dengan kontrol geser + Read More) -->
+            <div class="col-lg-7 reveal">
+              <div id="geser" class="carousel slide rounded-4 overflow-hidden shadow" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                  <button type="button" data-bs-target="#geser" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Berita 1"></button>
+                  <button type="button" data-bs-target="#geser" data-bs-slide-to="1" aria-label="Berita 2"></button>
+                  <button type="button" data-bs-target="#geser" data-bs-slide-to="2" aria-label="Berita 3"></button>
+                </div>
+                <div class="carousel-inner" id="newsCarouselInner"></div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#geser" data-bs-slide="prev" aria-label="Berita sebelumnya">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#geser" data-bs-slide="next" aria-label="Berita berikutnya">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Agenda Accordion (mempertahankan fitur tutorial dosen) -->
+            <div class="col-lg-5 reveal" id="agendaSection">
+              <h3 class="font-serif h4 fw-bold mb-3">Academic Agenda</h3>
+              <div class="accordion shadow-sm rounded-4 overflow-hidden" id="agenda">
+                <div class="accordion-item">
+                  <h4 class="accordion-header">
+                    <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#a1" aria-expanded="true" aria-controls="a1">
+                      15 Januari 2027: Virtual Open House
+                    </button>
+                  </h4>
+                  <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#agenda">
+                    <div class="accordion-body text-muted small">
+                      Tur virtual arsitektur kolese, sesi tanya jawab fakultas, dan konsultasi pilihan program studi bagi calon mahasiswa.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h4 class="accordion-header">
+                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#a2" aria-expanded="false" aria-controls="a2">
+                      20 Februari 2027: AI &amp; Ethics Symposium
+                    </button>
+                  </h4>
+                  <div id="a2" class="accordion-collapse collapse" data-bs-parent="#agenda">
+                    <div class="accordion-body text-muted small">
+                      Diskusi lintas disiplin tentang etika kecerdasan buatan, keamanan data, serta peran sistem informasi modern.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h4 class="accordion-header">
+                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#a3" aria-expanded="false" aria-controls="a3">
+                      15 Maret 2027: Research Poster Exhibition
+                    </button>
+                  </h4>
+                  <div id="a3" class="accordion-collapse collapse" data-bs-parent="#agenda">
+                    <div class="accordion-body text-muted small">
+                      Pameran karya riset dan proyek akhir mahasiswa dari divisi sains, hukum, ekonomi, serta kedokteran.
+                    </div>
+                  </div>
+                </div>
+                <div class="accordion-item">
+                  <h4 class="accordion-header">
+                    <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#a4" aria-expanded="false" aria-controls="a4">
+                      31 Maret 2027: Penutupan Gelombang 1
+                    </button>
+                  </h4>
+                  <div id="a4" class="accordion-collapse collapse" data-bs-parent="#agenda">
+                    <div class="accordion-body text-muted small">
+                      Batas akhir pengisian simulasi berkas pendaftaran mahasiswa baru untuk periode akademik mendatang.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kartu Berita di Bawah Slider (diisi dinamis oleh script.js) -->
+          <div class="row g-4" id="newsGrid"></div>
+        </div>
+      </section>
+
+      <!-- ADMISSION / PENDAFTARAN -->
+      <section id="admission" class="py-5 admission-section text-white">
+        <div class="container py-lg-3">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-7 reveal">
+              <span class="badge bg-gold text-navy fw-bold text-uppercase mb-3">Admissions 2027 (Simulasi)</span>
+              <h2 class="font-serif display-6 fw-bold mb-3">Siap Memulai Perjalanan Akademikmu?</h2>
+              <p class="text-white-75 mb-4">
+                Batas simulasi pendaftaran Gelombang 1 berakhir dalam <strong id="sisaAdmission" class="text-gold">0</strong> hari. Lengkapi formulir pendaftaran simulasi melalui tombol di bawah ini.
+              </p>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <div class="step-pill p-3 rounded-3">
+                    <span class="text-gold fw-bold small">LANGKAH 1</span>
+                    <div class="fw-semibold">Pilih Program Studi</div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="step-pill p-3 rounded-3">
+                    <span class="text-gold fw-bold small">LANGKAH 2</span>
+                    <div class="fw-semibold">Isi Data &amp; Motivasi</div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="step-pill p-3 rounded-3">
+                    <span class="text-gold fw-bold small">LANGKAH 3</span>
+                    <div class="fw-semibold">Validasi Otomatis</div>
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="step-pill p-3 rounded-3">
+                    <span class="text-gold fw-bold small">LANGKAH 4</span>
+                    <div class="fw-semibold">Notifikasi Konfirmasi</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-5 reveal">
+              <div class="admission-cta-card p-4 p-md-5 rounded-4 text-center">
+                <h3 class="font-serif h4 fw-bold text-white mb-2">Application Portal</h3>
+                <p class="small text-white-75 mb-4">
+                  Formulir ini bekerja sepenuhnya di sisi browser (JavaScript) sebagai simulasi tugas kuliah.
+                </p>
+                <button type="button" class="btn btn-gold btn-lg w-100 fw-bold mb-3" data-bs-toggle="modal" data-bs-target="#daftar">
+                  Apply Now
+                </button>
+                <a href="#programs" class="btn btn-outline-light w-100">Bandingkan Program Studi</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT SECTION -->
+      <section id="contact" class="py-5 section-alt">
+        <div class="container py-lg-3">
+          <div class="text-center max-w-700 mx-auto mb-5 reveal">
+            <span class="section-eyebrow">Get in Touch</span>
+            <h2 class="font-serif display-6 fw-bold">Contact &amp; Inquiries</h2>
+            <p class="text-muted mb-0">Informasi alamat referensi dan formulir pesan simulasi yang tervalidasi dengan JavaScript.</p>
+          </div>
+
+          <div class="row g-4">
+            <!-- Info Kontak -->
+            <div class="col-lg-5 reveal">
+              <div class="info-card p-4 rounded-4 shadow-sm h-100 d-flex flex-column justify-content-between">
+                <div>
+                  <h3 class="font-serif h4 fw-bold mb-4">University Offices</h3>
+
+                  <div class="d-flex gap-3 mb-4">
+                    <span class="icon-badge flex-shrink-0">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="fw-bold small text-uppercase text-muted">Alamat Referensi</div>
+                      <div>University Offices, Wellington Square, Oxford OX1 2JD, United Kingdom</div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-3 mb-4">
+                    <span class="icon-badge flex-shrink-0">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="fw-bold small text-uppercase text-muted">Email (Simulasi)</div>
+                      <div>admissions-demo@oxford-concept.example</div>
+                    </div>
+                  </div>
+
+                  <div class="d-flex gap-3 mb-4">
+                    <span class="icon-badge flex-shrink-0">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/>
+                      </svg>
+                    </span>
+                    <div>
+                      <div class="fw-bold small text-uppercase text-muted">Telepon (Simulasi)</div>
+                      <div>+44 (0)1865 000000 (Simulasi Tugas)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Ilustrasi Peta Minimalis -->
+                <div class="mini-map rounded-3 p-3 text-center mt-2">
+                  <svg viewBox="0 0 320 90" class="w-100" aria-hidden="true">
+                    <rect x="0" y="0" width="320" height="90" rx="8" fill="#002147" fill-opacity="0.08"/>
+                    <path d="M0 30 H320 M0 62 H320 M70 0 V90 M160 0 V90 M245 0 V90" stroke="#002147" stroke-opacity="0.2" stroke-width="5"/>
+                    <circle cx="160" cy="46" r="14" fill="#C5A059" fill-opacity="0.3"/>
+                    <circle cx="160" cy="46" r="6" fill="#002147"/>
+                  </svg>
+                  <small class="text-muted d-block mt-1">Ilustrasi lokasi &mdash; Wellington Square, Oxford</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulir Pesan -->
+            <div class="col-lg-7 reveal">
+              <div class="info-card p-4 p-md-5 rounded-4 shadow-sm h-100">
+                <h3 class="font-serif h4 fw-bold mb-3">Send a Message</h3>
+                <div id="contactSuccess" class="alert alert-success d-none small" role="status">
+                  Pesan Anda berhasil divalidasi! (Simulasi — pesan tidak dikirim ke server.)
+                </div>
+                <form id="contactForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="contactName" class="form-label fw-semibold small">Nama Lengkap</label>
+                      <input type="text" class="form-control" id="contactName" placeholder="Nama Anda" required>
+                      <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label for="contactEmail" class="form-label fw-semibold small">Email</label>
+                      <input type="email" class="form-control" id="contactEmail" placeholder="nama@email.com" required>
+                      <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="contactSubject" class="form-label fw-semibold small">Subjek Pertanyaan</label>
+                      <select class="form-select" id="contactSubject" required>
+                        <option value="">Pilih subjek...</option>
+                        <option value="Admissions">Informasi Pendaftaran</option>
+                        <option value="Programs">Kurikulum &amp; Program Studi</option>
+                        <option value="Scholarships">Beasiswa</option>
+                        <option value="General">Pertanyaan Umum</option>
+                      </select>
+                      <div class="invalid-feedback">Silakan pilih subjek pesan.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="contactMessage" class="form-label fw-semibold small">Pesan</label>
+                      <textarea class="form-control" id="contactMessage" rows="4" placeholder="Tulis pesan atau pertanyaan Anda (minimal 10 karakter)..." minlength="10" required></textarea>
+                      <div class="invalid-feedback">Pesan wajib diisi minimal 10 karakter.</div>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-oxford btn-lg px-4 fw-bold">
+                        Send Message
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer-oxford text-white pt-5 pb-4">
+      <div class="container">
+        <div class="row g-4 pb-4 border-bottom border-light border-opacity-10">
+          <div class="col-lg-4">
+            <div class="d-flex align-items-center gap-2 mb-3">
+              <svg viewBox="0 0 64 72" width="32" height="36" aria-hidden="true">
+                <path d="M4 4h56v34c0 16-12 27-28 31C16 65 4 54 4 38Z" fill="#002147" stroke="#C5A059" stroke-width="4.5"/>
+                <path d="M16 24h32v22c-6 0-12 2-16 6-4-4-10-6-16-6Z" fill="#faf8f3"/>
+                <line x1="32" y1="24" x2="32" y2="52" stroke="#002147" stroke-width="2"/>
+              </svg>
+              <span class="font-serif fw-bold fs-4">University of Oxford</span>
+            </div>
+            <p class="small text-white-75 mb-2">
+              Desain portal akademik interaktif yang terinspirasi dari University of Oxford untuk tugas mata kuliah Desain Web Lanjutan.
+            </p>
+            <p class="small text-gold mb-0">
+              Disclaimer: Ini bukan situs resmi University of Oxford. Seluruh fitur login, berita, dan formulir bersifat simulasi pembelajaran.
+            </p>
+          </div>
+
+          <div class="col-6 col-lg-2">
+            <h4 class="font-serif h6 fw-bold text-gold mb-3">Navigation</h4>
+            <ul class="list-unstyled footer-links small">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#academics">Academics</a></li>
+              <li><a href="#programs">Programs</a></li>
+              <li><a href="#news">News &amp; Events</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-3">
+            <h4 class="font-serif h6 fw-bold text-gold mb-3">Quick Actions</h4>
+            <ul class="list-unstyled footer-links small">
+              <li><a href="#admission">Admission Process</a></li>
+              <li><a href="#contact">Contact &amp; Inquiries</a></li>
+              <li><button type="button" class="footer-link-btn" data-bs-toggle="modal" data-bs-target="#daftar">Open Application Form</button></li>
+              <li><button type="button" class="footer-link-btn" id="footerLoginLink">Portal Login</button></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3">
+            <h4 class="font-serif h6 fw-bold text-gold mb-3">Contact Reference</h4>
+            <ul class="list-unstyled small text-white-75 mb-0">
+              <li class="mb-2">Wellington Square, Oxford OX1 2JD, UK</li>
+              <li class="mb-2">admissions-demo@oxford-concept.example</li>
+              <li>+44 (0)1865 000000 (Simulasi)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 pt-3 small text-white-50">
+          <div>&copy; 2026 University of Oxford &mdash; Concept Website by <strong class="text-white">Ibnaty Salsabila</strong> (SI 3H).</div>
+          <div>Dibangun dengan HTML5, CSS3, JavaScript &amp; Bootstrap 5.</div>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /#mainSite -->
+
+  <!-- =========================================================
+       MODAL DETAIL PROGRAM STUDI
+       ========================================================= -->
+  <div class="modal fade" id="info" tabindex="-1" aria-labelledby="namaProdi" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg">
+        <div class="modal-header modal-header-oxford text-white">
+          <div>
+            <span id="infoCategory" class="badge bg-gold text-navy mb-1">Category</span>
+            <h3 class="modal-title font-serif fs-4 fw-bold" id="namaProdi">Program Studi</h3>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge bg-secondary-subtle text-body-emphasis px-3 py-2" id="infoDegree">Gelar</span>
+            <span class="badge bg-secondary-subtle text-body-emphasis px-3 py-2" id="infoDuration">Durasi</span>
+          </div>
+          <p id="infoDesc" class="text-muted mb-3"></p>
+          <h4 class="h6 fw-bold text-uppercase text-oxford-accent">Fokus &amp; Modul Pembelajaran (Ilustrasi)</h4>
+          <ul id="infoModules" class="small text-muted mb-3"></ul>
+          <div class="p-3 rounded-3 demo-hint-box small">
+            <strong>Prospek Karier:</strong> <span id="prospek"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+          <button type="button" class="btn btn-gold fw-bold" id="btnApplyFromProgram">Daftar di Program Ini</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL PENDAFTARAN (ADMISSION FORM)
+       ========================================================= -->
+  <div class="modal fade" id="daftar" tabindex="-1" aria-labelledby="judulDaftar" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <form class="modal-content border-0 shadow-lg" id="formDaftar" novalidate>
+        <div class="modal-header modal-header-oxford text-white">
+          <div>
+            <small class="text-gold text-uppercase fw-bold d-block">Admissions Portal (Simulasi)</small>
+            <h3 class="modal-title font-serif fs-4 fw-bold" id="judulDaftar">Formulir Pendaftaran Mahasiswa</h3>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small" for="nama">Nama Lengkap</label>
+              <input class="form-control" id="nama" type="text" placeholder="Contoh: Ibnaty Salsabila" required>
+              <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small" for="email">Email Aktif</label>
+              <input class="form-control" id="email" type="email" placeholder="nama@email.com" required>
+              <div class="invalid-feedback">Masukkan alamat email yang valid.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small" for="telepon">Nomor Telepon / WhatsApp</label>
+              <input class="form-control" id="telepon" type="tel" placeholder="+62 812 xxxx xxxx" minlength="8" required>
+              <div class="invalid-feedback">Masukkan nomor telepon minimal 8 karakter.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold small" for="jenjang">Jenjang Pendidikan</label>
+              <select class="form-select" id="jenjang" required>
+                <option value="">Pilih jenjang...</option>
+                <option value="Undergraduate (Sarjana)">Undergraduate (Sarjana)</option>
+                <option value="Postgraduate (Master)">Postgraduate (Master)</option>
+                <option value="Doctoral (PhD / DPhil)">Doctoral (PhD / DPhil)</option>
+              </select>
+              <div class="invalid-feedback">Pilih jenjang pendidikan.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold small" for="pilih">Program Studi Pilihan</label>
+              <select class="form-select" id="pilih" required></select>
+              <div class="invalid-feedback">Silakan pilih program studi tujuan.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold small" for="motivasi">Alasan Memilih Program Ini</label>
+              <textarea class="form-control" id="motivasi" rows="3" placeholder="Ceritakan singkat motivasi belajar Anda (minimal 10 karakter)..." minlength="10" required></textarea>
+              <div class="invalid-feedback">Isi motivasi singkat minimal 10 karakter.</div>
+            </div>
+            <div class="col-12">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="setujuSimulasi" required>
+                <label class="form-check-label small" for="setujuSimulasi">
+                  Saya memahami bahwa formulir ini adalah simulasi tugas kuliah dan data tidak dikirim ke server.
+                </label>
+                <div class="invalid-feedback">Centang konfirmasi simulasi terlebih dahulu.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-gold fw-bold px-4">Kirim Pendaftaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL BACA BERITA (READ MORE)
+       ========================================================= -->
+  <div class="modal fade" id="newsModal" tabindex="-1" aria-labelledby="newsModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content border-0 shadow-lg overflow-hidden">
+        <div id="newsModalBanner" class="news-modal-banner p-4 text-white d-flex flex-column justify-content-end position-relative">
+          <button type="button" class="btn-close btn-close-white position-absolute top-0 end-0 m-3" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          <span id="newsModalCategory" class="badge bg-gold text-navy align-self-start mb-2">Category</span>
+          <h3 id="newsModalTitle" class="font-serif h3 fw-bold mb-1">Judul Berita</h3>
+          <small id="newsModalDate" class="text-white-75">Tanggal</small>
+        </div>
+        <div class="modal-body p-4">
+          <p id="newsModalBody" class="mb-3"></p>
+          <p class="small text-muted border-top pt-3 mb-0">
+            Catatan: Artikel ini adalah konten simulasi untuk demo proyek website tugas kuliah.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-oxford" data-bs-dismiss="modal">Tutup Artikel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFIKASI JAVASCRIPT
+       ========================================================= -->
+  <div class="toast-container position-fixed top-0 end-0 p-3 toast-top-offset">
+    <div id="toast" class="toast border-0 shadow-lg" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header modal-header-oxford text-white">
+        <span id="toastDot" class="toast-dot me-2"></span>
+        <strong class="me-auto" id="toastTitle">Notifikasi</strong>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Tutup"></button>
+      </div>
+      <div class="toast-body" id="toastBody">Aksi berhasil dilakukan.</div>
+    </div>
+  </div>
+
+  <!-- TOMBOL BACK TO TOP -->
+  <button type="button" id="backToTop" class="back-to-top btn btn-gold shadow" aria-label="Kembali ke atas" title="Back to Top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <!-- Bootstrap 5.3.3 JS Bundle (CDN sesuai tutorial dosen) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript Eksternal Utama -->
+  <script src="script.js"></script>
+</body>
+</html>

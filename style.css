@@ -1,0 +1,705 @@
+/* =========================================================
+   STYLE.CSS — UNIVERSITY OF OXFORD (STUDENT CONCEPT)
+   Palet: Oxford Navy (#002147), White (#ffffff), Gold (#C5A059)
+   ========================================================= */
+
+:root {
+  --navy: #002147;
+  --navy-deep: #00142c;
+  --navy-light: #0d3a73;
+  --gold: #C5A059;
+  --gold-soft: #e6cb8a;
+  --gold-hover: #d8b56c;
+  --surface: #ffffff;
+  --surface-alt: #f6f4ef;
+  --border-subtle: #e3ded2;
+  --text-accent: #002147;
+  --orb-color: #fff2c6;
+  --window-color: #e6cb8a;
+  --skyline-color: #001936;
+  --sky-gradient: linear-gradient(175deg, #001a3a 0%, #0d366d 42%, #355c92 72%, #c9a76a 100%);
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Override Warna Saat Dark Mode Aktif */
+[data-bs-theme="dark"] {
+  --surface: #0f1b2e;
+  --surface-alt: #08111f;
+  --border-subtle: #223552;
+  --text-accent: #e6cb8a;
+  --orb-color: #eef3ff;
+  --window-color: #ffd45c;
+  --skyline-color: #040b16;
+  --sky-gradient: linear-gradient(180deg, #01050d 0%, #07162e 58%, #16305a 100%);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--surface);
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+section {
+  scroll-margin-top: 78px;
+}
+
+.max-w-700 {
+  max-width: 700px;
+}
+
+.ls-wide {
+  letter-spacing: 0.1em;
+  font-size: 0.68rem;
+}
+
+.text-gold {
+  color: var(--gold-soft) !important;
+}
+
+.text-navy {
+  color: var(--navy) !important;
+}
+
+.text-white-75 {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.text-oxford-accent {
+  color: var(--text-accent);
+}
+
+.bg-gold {
+  background-color: var(--gold) !important;
+}
+
+.bg-surface {
+  background-color: var(--surface);
+}
+
+.section-alt {
+  background-color: var(--surface-alt);
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+/* =========================================================
+   TOMBOL KUSTOM OXFORD
+   ========================================================= */
+.btn-oxford {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-oxford:hover,
+.btn-oxford:focus {
+  background-color: var(--navy-light);
+  border-color: var(--navy-light);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 33, 71, 0.24);
+}
+
+[data-bs-theme="dark"] .btn-oxford {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-deep);
+}
+
+[data-bs-theme="dark"] .btn-oxford:hover {
+  background-color: var(--gold-soft);
+  border-color: var(--gold-soft);
+  color: var(--navy-deep);
+}
+
+.btn-gold {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-deep);
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background-color: var(--gold-hover);
+  border-color: var(--gold-hover);
+  color: var(--navy-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(197, 160, 89, 0.35);
+}
+
+.btn-outline-oxford {
+  border: 1.5px solid var(--navy);
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.btn-outline-oxford:hover {
+  background-color: var(--navy);
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] .btn-outline-oxford {
+  border-color: var(--gold-soft);
+  color: var(--gold-soft);
+}
+
+[data-bs-theme="dark"] .btn-outline-oxford:hover {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-deep);
+}
+
+.btn-outline-gold {
+  border: 1px solid var(--gold);
+  color: var(--gold-soft);
+}
+
+.btn-outline-gold:hover {
+  background-color: var(--gold);
+  color: var(--navy-deep);
+}
+
+/* =========================================================
+   HALAMAN LOGIN
+   ========================================================= */
+.login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: radial-gradient(circle at top left, #0d3a73 0%, #002147 50%, #001024 100%);
+  padding: 1.5rem 0;
+}
+
+.login-card {
+  max-width: 1040px;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(197, 160, 89, 0.35) !important;
+  animation: fadeSlideUp 0.7s ease-out both;
+}
+
+.login-brand-panel {
+  background: linear-gradient(155deg, var(--navy) 0%, var(--navy-deep) 100%);
+  border-right: 2px solid rgba(197, 160, 89, 0.3);
+}
+
+.demo-hint-box {
+  background-color: var(--surface-alt);
+  border-left: 4px solid var(--gold);
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+.navbar-oxford {
+  background-color: rgba(0, 33, 71, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(197, 160, 89, 0.65);
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  transition: box-shadow 0.25s ease;
+}
+
+.navbar-oxford.scrolled {
+  box-shadow: 0 8px 24px rgba(0, 14, 34, 0.32);
+}
+
+.nav-subtext {
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.navbar-oxford .nav-link {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  padding: 0.45rem 0.75rem !important;
+  position: relative;
+}
+
+.navbar-oxford .nav-link:hover,
+.navbar-oxford .nav-link.active {
+  color: var(--gold-soft);
+}
+
+.dropdown-menu-oxford {
+  border-top: 3px solid var(--gold);
+  border-radius: 0.75rem;
+}
+
+.user-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+  display: inline-block;
+}
+
+/* =========================================================
+   HERO SECTION & ILUSTRASI GEDUNG
+   ========================================================= */
+.hero-oxford {
+  background: var(--sky-gradient);
+  min-height: 88vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-badge {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(197, 160, 89, 0.55);
+  backdrop-filter: blur(6px);
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--gold-soft);
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+  font-weight: 800;
+  line-height: 1.06;
+  text-shadow: 0 6px 28px rgba(0, 16, 40, 0.55);
+  animation: fadeSlideUp 0.8s ease-out both;
+}
+
+.hero-motto {
+  font-family: var(--font-serif);
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  color: var(--gold-soft);
+  animation: fadeSlideUp 0.95s ease-out both;
+}
+
+.hero-subtitle {
+  font-size: 1.06rem;
+  color: rgba(255, 255, 255, 0.9);
+  animation: fadeSlideUp 1.05s ease-out both;
+}
+
+/* Surya / Bulan animasi terbit (adaptasi tutorial) */
+.celestial-orb {
+  position: absolute;
+  right: 11%;
+  bottom: 24%;
+  width: clamp(84px, 13vw, 160px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orb-color);
+  box-shadow: 0 0 85px 28px rgba(255, 232, 168, 0.55);
+  animation: orbRise 2s ease-out both;
+  z-index: 1;
+}
+
+[data-bs-theme="dark"] .celestial-orb {
+  box-shadow: 0 0 75px 22px rgba(190, 210, 255, 0.45);
+}
+
+/* Bintang malam */
+.stars-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  z-index: 1;
+}
+
+[data-bs-theme="dark"] .stars-layer {
+  opacity: 1;
+}
+
+.star-dot {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 50%;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+.hero-skyline {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: clamp(175px, 32vh, 300px);
+  display: block;
+}
+
+.skyline-fill {
+  fill: var(--skyline-color);
+}
+
+.skyline-windows {
+  fill: var(--window-color);
+  transition: fill 0.5s ease;
+}
+
+/* =========================================================
+   STATISTIK BANNER
+   ========================================================= */
+.stats-banner {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+  color: #ffffff;
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+}
+
+.stat-item {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.stat-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+}
+
+.angka {
+  font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+  font-weight: 800;
+  color: var(--gold-soft);
+  line-height: 1.15;
+}
+
+/* =========================================================
+   KARTU UMUM (ABOUT, ACADEMICS, CONTACT)
+   ========================================================= */
+.info-card,
+.academic-card,
+.history-chip {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.info-card:hover,
+.academic-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 12px 28px rgba(0, 33, 71, 0.1) !important;
+}
+
+.icon-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(197, 160, 89, 0.18);
+  color: var(--text-accent);
+}
+
+.academic-num {
+  font-family: var(--font-serif);
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--gold);
+  display: inline-block;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 0.2rem;
+}
+
+/* =========================================================
+   PROGRAM STUDI & FILTER
+   ========================================================= */
+#filter .nav-link {
+  background-color: var(--surface);
+  color: var(--text-accent);
+  border: 1px solid var(--border-subtle);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+}
+
+#filter .nav-link:hover {
+  border-color: var(--gold);
+}
+
+#filter .nav-link.active {
+  background-color: var(--navy);
+  border-color: var(--navy);
+  color: #ffffff;
+}
+
+[data-bs-theme="dark"] #filter .nav-link.active {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-deep);
+}
+
+.prodi-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.prodi-card:hover,
+.prodi-card:focus-visible {
+  transform: translateY(-7px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(0, 33, 71, 0.12);
+  outline: none;
+}
+
+.prodi-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  color: var(--gold-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* =========================================================
+   NEWS CAROUSEL, CARDS & AGENDA
+   ========================================================= */
+.news-slide {
+  min-height: 360px;
+  padding: 2.5rem 3.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.news-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  overflow: hidden;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 28px rgba(0, 33, 71, 0.12);
+}
+
+.news-card-banner {
+  height: 150px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+}
+
+.news-modal-banner {
+  min-height: 190px;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: rgba(197, 160, 89, 0.16);
+  color: var(--text-accent);
+  box-shadow: none;
+}
+
+/* =========================================================
+   ADMISSION SECTION
+   ========================================================= */
+.admission-section {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 60%, #103563 100%);
+  border-top: 3px solid var(--gold);
+}
+
+.step-pill {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(197, 160, 89, 0.35);
+}
+
+.admission-cta-card {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1.5px solid rgba(197, 160, 89, 0.55);
+  backdrop-filter: blur(8px);
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer-oxford {
+  background-color: var(--navy-deep);
+  border-top: 4px solid var(--gold);
+}
+
+.footer-links li {
+  margin-bottom: 0.55rem;
+}
+
+.footer-links a,
+.footer-link-btn {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover,
+.footer-link-btn:hover {
+  color: var(--gold-soft);
+}
+
+/* =========================================================
+   MODALS, TOAST, BACK TO TOP & ANIMASI
+   ========================================================= */
+.modal-header-oxford {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+  border-bottom: 3px solid var(--gold);
+}
+
+.toast-top-offset {
+  margin-top: 4.5rem;
+  z-index: 1090;
+}
+
+.toast-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--gold);
+  display: inline-block;
+}
+
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+  z-index: 1050;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes orbRise {
+  from {
+    opacity: 0;
+    transform: translateY(180px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* Responsif untuk layar kecil */
+@media (max-width: 991.98px) {
+  .login-brand-panel {
+    border-right: none;
+    border-bottom: 2px solid rgba(197, 160, 89, 0.3);
+  }
+  .news-slide {
+    min-height: 310px;
+    padding: 2rem 2.2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .celestial-orb,
+  .hero-title,
+  .hero-motto,
+  .hero-subtitle,
+  .login-card,
+  .star-dot {
+    animation: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
